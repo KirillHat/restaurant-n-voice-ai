@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Voice Receptionist — Screenshots</title>
+<style>
+  :root {
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50:  #f8fafc;
+    --blue-600:  #2563eb;
+    --blue-100:  #dbeafe;
+    --green-600: #16a34a;
+    --green-100: #dcfce7;
+    --amber-500: #f59e0b;
+    --red-500:   #ef4444;
+    --twilio:    #f22f46;
+    --slack-aubergine: #4a154b;
+    --slack-green: #2eb67d;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+         background: #e2e8f0; color: var(--slate-900); margin: 0; padding: 24px; }
+  .screen {
+    background: var(--slate-50);
+    width: 1200px;
+    min-height: 760px;
+    margin: 0 auto 40px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    padding: 28px 36px;
+  }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  h2 { margin: 0 0 12px; font-size: 13px; color: var(--slate-700); text-transform: uppercase; letter-spacing: 0.06em; }
+  .label { font-size: 11px; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.05em; }
+  .card { background: white; border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat { background: white; border: 1px solid var(--slate-200); border-radius: 10px; padding: 16px 20px; }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--slate-900); }
+  .stat-lbl { font-size: 11px; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--slate-500); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--slate-200); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 8px; border-bottom: 1px solid var(--slate-100); }
+  .pill { display: inline-block; padding: 2px 8px; font-size: 10px; border-radius: 12px; }
+  .pill-hot   { background: #fee2e2; color: #b91c1c; }
+  .pill-warm  { background: #fef3c7; color: #92400e; }
+  .pill-qual  { background: var(--green-100); color: #15803d; }
+  .pill-prog  { background: var(--slate-100); color: var(--slate-700); }
+  .funnel-row { display: grid; grid-template-columns: 160px 1fr 60px; align-items: center; gap: 12px; margin: 8px 0; }
+  .bar { background: linear-gradient(90deg, var(--blue-600), #60a5fa); height: 28px; border-radius: 4px; }
+  .bubble { padding: 10px 14px; border-radius: 14px; max-width: 70%; margin: 8px 0; font-size: 13px; }
+  .bubble-caller    { background: var(--blue-100); border-radius: 14px 14px 14px 2px; }
+  .bubble-assistant { background: var(--slate-100); border-radius: 14px 14px 2px 14px; margin-left: auto; }
+  .bubble .who { font-size: 10px; color: var(--slate-700); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 12px; }
+  .meta-grid div { background: var(--slate-50); padding: 8px 12px; border-radius: 6px; }
+  .meta-grid dt { color: var(--slate-500); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .meta-grid dd { margin: 0; font-weight: 500; }
+  .audio { background: var(--slate-100); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+  .audio-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--slate-900); color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .audio-track { flex: 1; height: 4px; background: var(--slate-300); border-radius: 2px; position: relative; }
+  .audio-track::after { content: ''; position: absolute; left: 0; top: 0; width: 32%; height: 100%; background: var(--slate-900); border-radius: 2px; }
+  .audio-time { font-size: 11px; color: var(--slate-500); font-variant-numeric: tabular-nums; }
+  /* slack */
+  .slack-frame { background: var(--slack-aubergine); padding: 12px; border-radius: 8px; }
+  .slack-msg { background: white; border-radius: 6px; padding: 14px 18px; font-size: 13px; }
+  .slack-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .slack-avatar { width: 36px; height: 36px; border-radius: 6px; background: var(--twilio); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .slack-name { font-weight: 600; font-size: 13px; }
+  .slack-time { color: var(--slate-500); font-size: 11px; margin-left: 6px; }
+  .slack-field { display: inline-block; margin-right: 24px; vertical-align: top; }
+  .slack-field dt { color: var(--slate-500); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .slack-field dd { margin: 2px 0 8px; font-weight: 500; font-size: 13px; }
+  /* yaml */
+  .code { background: #0f172a; color: #e2e8f0; padding: 20px 24px; border-radius: 10px; font-family: ui-monospace, "SF Mono", monospace; font-size: 13px; line-height: 1.55; overflow: auto; }
+  .code .key { color: #93c5fd; }
+  .code .str { color: #fbbf24; }
+  .code .com { color: #64748b; }
+  .code .true { color: #34d399; }
+</style>
+</head>
+<body>
+
+<!-- 01 — Dashboard -->
+<section class="screen" id="s01">
+  <h1>Restaurant N — Receptionist Dashboard</h1>
+  <p style="color: var(--slate-500); margin: 0 0 18px">today's calls, leads, and conversion funnel · America/Los_Angeles</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">39</div><div class="stat-lbl">Calls today</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-lbl">Qualified</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">HOT leads</div></div>
+    <div class="stat"><div class="stat-num">73</div><div class="stat-lbl">Guests booked</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Recent leads</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Label</th><th>Intent</th><th>Guest</th><th>Party</th><th>Date / time</th><th>Phone</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>22:14</td><td><span class="pill pill-hot">HOT</span></td><td>private_event</td><td><b>Margaret</b></td><td>30</td><td>May 13 · 19:00</td><td>+1555…3a7c</td><td><a style="color:var(--blue-600)">view →</a></td></tr>
+        <tr><td>22:08</td><td><span class="pill pill-hot">HOT</span></td><td>private_event</td><td><b>David</b></td><td>25</td><td>May 14 · 19:30</td><td>+1555…b5f1</td><td><a style="color:var(--blue-600)">view →</a></td></tr>
+        <tr><td>21:55</td><td><span class="pill pill-warm">WARM</span></td><td>reservation</td><td><b>Anna</b></td><td>4</td><td>May 9 · 20:00</td><td>+1555…ad22</td><td><a style="color:var(--blue-600)">view →</a></td></tr>
+        <tr><td>21:42</td><td><span class="pill pill-warm">WARM</span></td><td>reservation</td><td><b>Olga</b></td><td>4</td><td>May 8 · 20:00</td><td>+1555…d7fc</td><td><a style="color:var(--blue-600)">view →</a></td></tr>
+        <tr><td>21:36</td><td><span class="pill pill-warm">WARM</span></td><td>private_event</td><td><b>Maria</b></td><td>15</td><td>May 8 · 19:00</td><td>+1555…6a8f</td><td><a style="color:var(--blue-600)">view →</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Conversion funnel · 7 days</h2>
+    <p style="font-size: 12px; color: var(--slate-500); margin: 0 0 12px">24 booking callers, 15 FAQ-only (39 total)</p>
+    <div class="funnel-row"><div class="label">Greeted</div><div class="bar" style="width: 100%"></div><div>24</div></div>
+    <div class="funnel-row"><div class="label">Intent captured</div><div class="bar" style="width: 100%"></div><div>24</div></div>
+    <div class="funnel-row"><div class="label">Name captured</div><div class="bar" style="width: 95%"></div><div>23</div></div>
+    <div class="funnel-row"><div class="label">Party captured</div><div class="bar" style="width: 95%"></div><div>23</div></div>
+    <div class="funnel-row"><div class="label">Datetime captured</div><div class="bar" style="width: 95%"></div><div>23</div></div>
+    <div class="funnel-row"><div class="label">Qualified</div><div class="bar" style="width: 87%; background: linear-gradient(90deg, var(--green-600), #4ade80)"></div><div>21</div></div>
+  </div>
+</section>
+
+
+<!-- 02 — Call detail -->
+<section class="screen" id="s02">
+  <p style="color: var(--blue-600); font-size: 13px; margin: 0 0 8px">← back to dashboard</p>
+  <h1 style="font-family: ui-monospace, monospace; font-size: 16px;">CA6f1fb210ddc24c9e8b5e2de98e4c81</h1>
+  <p style="color: var(--slate-500); margin: 0 0 18px">May 6, 17:58 · +1555fd443ec</p>
+
+  <div class="card">
+    <dl class="meta-grid">
+      <div><dt>Status</dt><dd><span class="pill pill-qual">qualified</span></dd></div>
+      <div><dt>Turns</dt><dd>5</dd></div>
+      <div><dt>Intent</dt><dd>private_event</dd></div>
+      <div><dt>Guest</dt><dd>Anna</dd></div>
+      <div><dt>Party</dt><dd>6</dd></div>
+      <div><dt>Date / time</dt><dd>May 9 · 20:00</dd></div>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>🎙 Recording</h2>
+    <div class="audio">
+      <div class="audio-icon">▶</div>
+      <div class="audio-track"></div>
+      <div class="audio-time">0:42 / 2:14</div>
+    </div>
+    <p style="font-size: 11px; color: var(--slate-500); margin: 10px 0 0"><a style="color: var(--blue-600)">download mp3</a> · duration: 134s</p>
+  </div>
+
+  <div class="card">
+    <h2>Transcript</h2>
+    <div class="bubble bubble-caller"><div class="who">CALLER</div>здравствуйте, я бы хотела отметить день рождения у вас</div>
+    <div class="bubble bubble-assistant"><div class="who">RECEPTIONIST</div>Здравствуйте! Конечно, будем рады помочь с организацией. Как вас зовут?</div>
+    <div class="bubble bubble-caller"><div class="who">CALLER</div>меня зовут Анна</div>
+    <div class="bubble bubble-assistant"><div class="who">RECEPTIONIST</div>Здравствуйте, Анна. Сколько человек планируете пригласить?</div>
+    <div class="bubble bubble-caller"><div class="who">CALLER</div>нас будет шестеро</div>
+    <div class="bubble bubble-assistant"><div class="who">RECEPTIONIST</div>Какое число и время вас интересует для бронирования?</div>
+    <div class="bubble bubble-caller"><div class="who">CALLER</div>в субботу в восемь вечера</div>
+    <div class="bubble bubble-assistant"><div class="who">RECEPTIONIST</div>Уточняю: частное мероприятие на 6 гостей на 9 мая в 8 вечера на имя Анна. Всё верно?</div>
+    <div class="bubble bubble-caller"><div class="who">CALLER</div>да, всё верно</div>
+    <div class="bubble bubble-assistant"><div class="who">RECEPTIONIST</div>Спасибо, Анна. Я записала ваше частное мероприятие на 6 гостей на 9 мая в 8 вечера. Наша команда скоро свяжется для подтверждения.</div>
+  </div>
+</section>
+
+
+<!-- 03 — Slack lead -->
+<section class="screen" id="s03" style="min-height: 480px;">
+  <div class="slack-frame">
+    <div class="slack-msg">
+      <div class="slack-header">
+        <div class="slack-avatar">RN</div>
+        <div>
+          <span class="slack-name">Restaurant N Receptionist</span>
+          <span style="color: var(--slate-500); font-size: 10px; vertical-align: middle;"> APP </span>
+          <span class="slack-time">22:08 · today</span>
+        </div>
+      </div>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 14px;">🔥 HOT voice lead from <span style="color: var(--twilio);">David</span></div>
+      <div class="slack-field"><dt>Intent</dt><dd>private_event</dd></div>
+      <div class="slack-field"><dt>Caller</dt><dd>+15555550129</dd></div>
+      <div class="slack-field"><dt>Party size</dt><dd>25</dd></div>
+      <div class="slack-field"><dt>Date / time</dt><dd>May 14 · 19:30</dd></div>
+      <div style="margin-top: 12px; padding: 12px 14px; background: var(--slate-50); border-left: 3px solid var(--slate-300); font-size: 13px; color: var(--slate-700);">
+        <em>"Thank you, David. I have your private event for 25 guests on May 14 at 7:30 PM noted — our team will confirm shortly."</em>
+      </div>
+      <div style="margin-top: 14px; display: flex; gap: 8px;">
+        <button style="background: var(--slack-green); color: white; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500;">✓ Confirm</button>
+        <button style="background: white; border: 1px solid var(--slate-300); padding: 8px 16px; border-radius: 4px; font-size: 13px;">→ Assign to manager</button>
+        <button style="background: white; border: 1px solid var(--slate-300); padding: 8px 16px; border-radius: 4px; font-size: 13px;">Listen 🎙</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 — Funnel zoom -->
+<section class="screen" id="s04" style="min-height: 580px;">
+  <h1>Conversion funnel</h1>
+  <p style="color: var(--slate-500); margin: 0 0 18px">last 7 days · booking callers only · FAQ-only excluded</p>
+
+  <div class="card" style="padding: 24px 28px;">
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Greeted</div>
+      <div class="bar" style="width: 100%"></div>
+      <div>24</div>
+      <div style="color: var(--slate-500); font-size: 11px;">—</div>
+    </div>
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Intent captured</div>
+      <div class="bar" style="width: 100%"></div>
+      <div>24</div>
+      <div style="color: var(--green-600); font-size: 11px;">0% drop</div>
+    </div>
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Name captured</div>
+      <div class="bar" style="width: 95%"></div>
+      <div>23</div>
+      <div style="color: var(--amber-500); font-size: 11px;">↓ 4.2%</div>
+    </div>
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Party captured</div>
+      <div class="bar" style="width: 95%"></div>
+      <div>23</div>
+      <div style="color: var(--green-600); font-size: 11px;">0% drop</div>
+    </div>
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Datetime captured</div>
+      <div class="bar" style="width: 95%"></div>
+      <div>23</div>
+      <div style="color: var(--green-600); font-size: 11px;">0% drop</div>
+    </div>
+    <div class="funnel-row" style="grid-template-columns: 200px 1fr 80px 100px;">
+      <div class="label">Qualified</div>
+      <div class="bar" style="width: 87%; background: linear-gradient(90deg, var(--green-600), #4ade80)"></div>
+      <div>21</div>
+      <div style="color: var(--amber-500); font-size: 11px;">↓ 8.7%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Phrase usage · process-local</h2>
+    <table>
+      <thead><tr><th>Phrase label</th><th style="text-align: right">Emissions</th></tr></thead>
+      <tbody>
+        <tr><td>dynamic (LLM)</td><td style="text-align: right; font-variant-numeric: tabular-nums;">705</td></tr>
+        <tr><td>readback</td><td style="text-align: right; font-variant-numeric: tabular-nums;">26</td></tr>
+        <tr><td>completion</td><td style="text-align: right; font-variant-numeric: tabular-nums;">19</td></tr>
+        <tr><td>holding.en</td><td style="text-align: right; font-variant-numeric: tabular-nums;">4</td></tr>
+        <tr><td>hold_ack.ru</td><td style="text-align: right; font-variant-numeric: tabular-nums;">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- 05 — Scenarios report -->
+<section class="screen" id="s05">
+  <h1>Scenario report</h1>
+  <p style="color: var(--slate-500); margin: 0 0 18px">scenarios: <b>32</b>, passed: <b>32</b>, failed: <b>0</b> · avg latency 1 587 ms</p>
+
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Scenario</th><th>Result</th><th>Lang</th><th>Intent</th><th>Guest</th><th>Party</th><th>Label</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>en_birthday_reservation</td><td>✅</td><td>en</td><td>private_event</td><td>Emily</td><td>4</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>2</td><td>en_full_booking_one_phrase</td><td>✅</td><td>en</td><td>reservation</td><td>Sarah</td><td>4</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>3</td><td>en_kids_high_chair</td><td>✅</td><td>en</td><td>reservation</td><td>Daniel</td><td>3</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>4</td><td>en_late_night_thursday</td><td>✅</td><td>en</td><td>reservation</td><td>Lucas</td><td>2</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>5</td><td>en_private_event_small</td><td>✅</td><td>en</td><td>private_event</td><td>Sophia</td><td>5</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>6</td><td>en_reservation_with_allergy</td><td>✅</td><td>en</td><td>reservation</td><td>John</td><td>2</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>7</td><td>large_party_needs_manager</td><td>✅</td><td>en</td><td>private_event</td><td>Maria</td><td>15</td><td><span class="pill pill-hot">HOT</span></td></tr>
+        <tr><td>8</td><td>es_reservation</td><td>✅</td><td>es</td><td>reservation</td><td>Maria</td><td>2</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>9</td><td>ru_birthday_reservation</td><td>✅</td><td>ru</td><td>private_event</td><td>Анна</td><td>6</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>10</td><td>ru_reservation_simple_digit</td><td>✅</td><td>ru</td><td>reservation</td><td>Игорь</td><td>4</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>11</td><td>regression_no_repeated_uvazhaemy</td><td>✅</td><td>ru</td><td>reservation</td><td>Кирилл</td><td>2</td><td><span class="pill pill-warm">WARM</span></td></tr>
+        <tr><td>12</td><td>regression_seven_oclock_not_party_size</td><td>✅</td><td>ru</td><td>reservation</td><td>Кирилл</td><td>—</td><td>—</td></tr>
+        <tr><td colspan="8" style="color: var(--slate-500); font-style: italic; font-size: 12px; text-align: center;">… 20 more passing scenarios …</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- 06 — YAML scenario source -->
+<section class="screen" id="s06" style="min-height: 700px;">
+  <h1>YAML scenario — ru_birthday_reservation.yaml</h1>
+  <p style="color: var(--slate-500); margin: 0 0 18px">declarative caller turns + assertions on the captured fields. The harness drives <code>/ws/conversationrelay</code> like Twilio does.</p>
+
+  <pre class="code"><span class="key">name</span>: ru_birthday_reservation
+<span class="key">steps</span>:
+  - <span class="key">say</span>: <span class="str">"Здравствуйте, я бы хотел отметить день рождения у вас в ресторане"</span>
+    <span class="key">lang</span>: ru-RU
+  - <span class="key">say</span>: <span class="str">"Меня зовут Анна"</span>
+    <span class="key">lang</span>: ru-RU
+  - <span class="key">say</span>: <span class="str">"Нас будет шестеро"</span>
+    <span class="key">lang</span>: ru-RU
+  - <span class="key">say</span>: <span class="str">"В субботу в восемь вечера"</span>
+    <span class="key">lang</span>: ru-RU
+  - <span class="key">say</span>: <span class="str">"Да, всё верно"</span>     <span class="com"># confirm the read-back</span>
+    <span class="key">lang</span>: ru-RU
+
+<span class="key">expect_intent</span>: private_event
+<span class="key">expect_guest_name</span>: Анна
+<span class="key">expect_party_size</span>: <span class="str">6</span>
+<span class="key">expect_qualified</span>: <span class="true">true</span>
+<span class="key">expect_qualification_label</span>: WARM
+<span class="key">expect_reservation_datetime_contains</span>: <span class="str">"-05-09T20:00"</span></pre>
+
+  <div style="margin-top: 16px; font-size: 12px; color: var(--slate-500);">
+    🔬 Run all scenarios: <code>pytest tests/test_scenarios.py -v</code>  ·
+    📄 Markdown transcript: <code>python scripts/scenario_report.py</code>
+  </div>
+</section>
+
+
+</body>
+</html>
