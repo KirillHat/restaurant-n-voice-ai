@@ -28,7 +28,7 @@ def main() -> None:
         page.goto(f"{BASE}/dashboard")
         page.wait_for_load_state("networkidle")
         page.screenshot(path=str(ROOT / "01_dashboard.png"), full_page=True)
-        print(f"  ✓ 01_dashboard.png")
+        print("  ✓ 01_dashboard.png")
 
         # 2 — find Anna's row (Russian transcript) and click its view link.
         # The dashboard renders <td><strong>Anna</strong></td> ... <a>view →</a>
