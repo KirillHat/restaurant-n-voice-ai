@@ -27,16 +27,15 @@ Built a production-style **24/7 AI voice receptionist** for upscale hospitality 
 - ~5 200 LOC Python, fully typed, async SQLAlchemy
 - Deploys via Docker → Render or Railway
 
-**Live demo:** GitHub repo (link in profile)
-**Code:** GitHub repo (link in profile)
+**Demo evidence:** dashboard screenshots, per-call detail screenshots, and 32 YAML scenarios included in the repo. Sandbox / live walkthrough available on request — Twilio sandbox setup takes ~5 minutes.
+**Code:** https://github.com/KirillHat/restaurant-n-voice-ai
 
 ## Skills / tags
-`Python` · `FastAPI` · `Twilio` · `Twilio Voice` · `Twilio ConversationRelay` · `OpenAI` · `OpenAI Realtime` · `Whisper` · `ElevenLabs` · `Deepgram` · `STT` · `TTS` · `Voice AI` · `Conversational AI` · `WebSocket` · `SQLAlchemy` · `SQLite` · `async Python` · `Slack API` · `CRM webhooks` · `Sevenrooms` · `pytest` · `Docker` · `Render` · `Railway`
+`Python` · `FastAPI` · `Twilio` · `Twilio Voice` · `Twilio ConversationRelay` · `OpenAI` · `OpenAI streaming Chat Completions` · `Whisper` · `ElevenLabs` · `Deepgram` · `STT` · `TTS` · `Voice AI` · `Conversational AI` · `WebSocket` · `SQLAlchemy` · `SQLite` · `async Python` · `Slack API` · `CRM webhooks` · `Sevenrooms` · `pytest` · `Docker` · `Render` · `Railway`
 
 ## Suggested cover & gallery images
 
-- **Cover image:** `screenshots/cover.png` — title + tagline + 3 brand badges (Twilio, OpenAI, ElevenLabs)
-- **Animated demo:** `screenshots/demo.gif` — ~24-second loop: incoming call → read-back → Slack lead → dashboard refresh
+- **Cover image:** `screenshots/all_screens.png` — grid of dashboard + per-call view + Slack lead + funnel
 - **Gallery (6 shots in this order):**
   1. `screenshots/01_dashboard.png` — manager dashboard with leads, funnel, phrase metrics
   2. `screenshots/02_call_detail.png` — per-call page with transcript bubbles + audio player
@@ -59,8 +58,8 @@ Built a production-style **24/7 AI voice receptionist** for upscale hospitality 
 ## Pinned first reply to a client
 
 > Hey {{name}}, thanks for reaching out! Quick look-around:
-> – Code & full README: [GitHub repo URL]
-> – Live demo / dashboard: happy to share a sandbox endpoint on a call
+> – Code & full README: https://github.com/KirillHat/restaurant-n-voice-ai
+> – Live demo / dashboard: happy to share a sandbox endpoint on a call (no public phone number — Twilio sandbox spins up in ~5 min)
 > – 32 YAML scenarios I run on every change (so you can read a transcript instead of dialing in)
 >
 > The build covers Twilio Voice + ConversationRelay, OpenAI streaming, ElevenLabs/Deepgram, and a manager dashboard with recording playback. EN/ES/RU out of the box.
